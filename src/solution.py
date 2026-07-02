@@ -1,9 +1,10 @@
-"""F1 capstone solution entry point."""
+"""ChurnSense — SaaS churn prediction CLI entry point."""
+
+from src.churnsense.pipeline import run_pipeline
 
 
 def main() -> None:
-    # TODO: Implement your solution here.
-    raise NotImplementedError("Fill in your solution in src/solution.py")
+    run_pipeline(n_customers=5000)
 
 
 if __name__ == "__main__":

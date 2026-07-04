@@ -2,6 +2,7 @@
 
 import joblib
 import numpy as np
+import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
@@ -82,7 +83,7 @@ def run_pipeline(
 
 
 def predict_new(
-    customer_data, model_path: str = "model.joblib", scaler_path: str = "scaler.joblib"
+    customer_data: pd.DataFrame, model_path: str = "model.joblib", scaler_path: str = "scaler.joblib"
 ) -> np.ndarray:
     """Load model and scaler, then predict churn for new customer data."""
     model = load_model(model_path)

@@ -18,11 +18,10 @@ def _add_usage_ratios(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _encode_plan(df: pd.DataFrame) -> pd.DataFrame:
-    """Ordinal-encode plan and create a premium flag."""
+    """One-hot encode plan and create a premium flag."""
     df = df.copy()
-    plan_map = {p: i for i, p in enumerate(PLANS_ORDERED)}
-    df["plan_encoded"] = df["plan"].map(plan_map)
-    df["is_paid"] = (df["plan"] != "free").astype(int)
+    for plan in PLANS_ORDERED[1:]:
+        df[f"plan_{plan}"] = (df["plan"] == plan).astype(int)
     return df
 
 
@@ -59,7 +58,8 @@ FEATURE_COLS = [
     "api_calls_per_user", "storage_gb", "support_tickets",
     "support_hours", "integration_count", "monthly_cost",
     "lifetime_value", "tickets_per_user", "api_per_login",
-    "storage_per_user", "cost_per_user", "plan_encoded", "is_paid",
+    "storage_per_user", "cost_per_user",
+    "plan_starter", "plan_pro", "plan_enterprise",
     "is_new", "is_established", "is_loyal", "low_login", "low_api",
     "high_support", "low_integrations",
 ]

@@ -19,7 +19,7 @@ Expected output includes churn rate, feature dimensions, train/val/test split si
 | Stage | Module | Description |
 |---|---|---|
 | Data Generation | `src/churnsense/data.py` | Synthetic SaaS customer data (5,000 records, 4 plan tiers) |
-| Feature Engineering | `src/churnsense/features.py` | 23 features — ratios, plan encoding, tenure buckets, engagement flags |
+| Feature Engineering | `src/churnsense/features.py` | 24 features — ratios, one-hot plan encoding, tenure buckets, engagement flags |
 | Model Training | `src/churnsense/model.py` | Logistic Regression with balanced class weights + threshold tuning |
 | Orchestration | `src/churnsense/pipeline.py` | End-to-end pipeline with train/val/test split, evaluation, model export |
 

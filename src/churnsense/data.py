@@ -46,10 +46,10 @@ def _assign_churn(df: pd.DataFrame) -> pd.DataFrame:
     base_rates = df["plan"].map(BASE_CHURN_RATE).values
     low_usage_penalty = 0.15 * (df["logins_per_user"] < 5).astype(int).values
     high_tickets_penalty = 0.10 * (df["support_tickets"] > 5).astype(int).values
-    tenure_bonus = 0.08 * (df["tenure_months"] < 3).astype(int).values
+    short_tenure_penalty = 0.08 * (df["tenure_months"] < 3).astype(int).values
     retention_bonus = 0.05 * (df["integration_count"] >= 5).astype(int).values
 
-    churn_prob = np.clip(base_rates + low_usage_penalty + high_tickets_penalty + tenure_bonus - retention_bonus, 0.01, 0.95)
+    churn_prob = np.clip(base_rates + low_usage_penalty + high_tickets_penalty + short_tenure_penalty - retention_bonus, 0.01, 0.95)
     df["churn_probability"] = churn_prob
     df["churned"] = (RNG.uniform(size=len(df)) < churn_prob).astype(int)
     return df

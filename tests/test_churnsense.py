@@ -50,7 +50,7 @@ class TestFeatureEngineering:
     def test_feature_count(self):
         df = generate_customer_data(100)
         result = build_features(df)
-        assert len(FEATURE_COLS) == 24
+        assert len(FEATURE_COLS) == 25
 
     def test_prepare_ml_data_returns_scaled(self):
         df = generate_customer_data(100)

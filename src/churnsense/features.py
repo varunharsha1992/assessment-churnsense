@@ -44,12 +44,19 @@ def _engagement_flags(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
+def _add_support_severity(df: pd.DataFrame) -> pd.DataFrame:
+    df = df.copy()
+    df["support_hours_per_ticket"] = df["support_hours"] / np.maximum(df["support_tickets"], 1)
+    return df
+
+
 def build_features(df: pd.DataFrame) -> pd.DataFrame:
     """Apply all feature transformations."""
     df = _add_usage_ratios(df)
     df = _encode_plan(df)
     df = _tenure_buckets(df)
     df = _engagement_flags(df)
+    df = _add_support_severity(df)
     return df
 
 
@@ -62,6 +69,7 @@ FEATURE_COLS = [
     "plan_starter", "plan_pro", "plan_enterprise",
     "is_new", "is_established", "is_loyal", "low_login", "low_api",
     "high_support", "low_integrations",
+    "support_hours_per_ticket",
 ]
 
 
